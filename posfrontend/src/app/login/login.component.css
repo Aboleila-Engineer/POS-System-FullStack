@@ -1,0 +1,133 @@
+
+:host {
+  display: block;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  color: #1c2b24;
+}
+
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  background: #fff;
+  direction: ltr;
+}
+
+.form-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.form-box { width: 100%; max-width: 360px; }
+.form-box h1 { margin: 0 0 6px; font-size: 26px; font-weight: 700; }
+.sub { margin: 0 0 28px; font-size: 13.5px; color: #7c8a84; }
+.form-box label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #7c8a84;
+  margin-bottom: 6px;
+}
+
+.form-box input {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #e2e6e4;
+  border-radius: 10px;
+  background: #fbfcfc;
+  font-family: inherit;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 18px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.form-box input:focus { border-color: #14a76c; background: #fff; }
+.form-box input::placeholder { color: #a3ada8; }
+
+.form-box button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #0f7a4d;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(15, 122, 77, 0.25);
+}
+
+.form-box button:hover { background: #0d6942; }
+
+.brand-side {
+  width: 46%;
+  background: linear-gradient(150deg, #0f7a4d 0%, #14a76c 100%);
+  color: #fff;
+  padding: 56px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.brand-mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.brand-text h2 { margin: 0; font-size: 34px; line-height: 1.2; }
+.brand-text p { margin: 14px 0 0; font-size: 14px; line-height: 1.6; opacity: 0.9; max-width: 330px; }
+.brand-pages { font-size: 12px; letter-spacing: 0.4px; opacity: 0.8; }
+
+@media (max-width: 900px) {
+  .login-page { flex-direction: column; }
+  .form-side { padding: 36px 24px; }
+  .brand-side { width: 100%; padding: 32px 24px; gap: 28px; }
+  .brand-text h2 { font-size: 26px; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

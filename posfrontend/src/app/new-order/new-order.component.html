@@ -1,0 +1,72 @@
+
+<div class="page">
+  <header class="page-header">
+    <span class="badge">Cashier · Register 1</span>
+    <div class="header-text">
+      <p class="eyebrow">POS · Cashier</p>
+      <h1>New Order</h1>
+      <p class="subtitle">Pick products, adjust the quantity, then save the invoice.</p>
+    </div>
+  </header>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div class="layout">
+    <section class="catalog">
+      <div class="toolbar">
+        <input class="search" type="text" placeholder="Search products by name"
+               [(ngModel)]="searchTerm" (input)="onSearchChange()">
+        <input class="barcode" type="text" placeholder="Scan or type barcode"
+               [(ngModel)]="barcodeInput" (keyup.enter)="scanBarcode()">
+      </div>
+
+      <p class="state" *ngIf="loading">Loading products...</p>
+      <p class="state" *ngIf="!loading && filtered.length === 0">No products found.</p>
+
+      <div class="grid">
+        <article class="product-card" *ngFor="let product of filtered">
+          <div class="thumb">
+            <img *ngIf="product.imgurl" [src]="product.imgurl" [alt]="product.product_name">
+          </div>
+          <p class="name">{{ product.product_name }}</p>
+          <div class="card-foot">
+            <span class="price">{{ priceOf(product) | currency:'EGP' }}</span>
+            <button type="button" class="add" (click)="addToCart(product)">Add</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="cart-card">
+      <div class="cart-head">
+        <span class="cart-count">{{ cartCount }} items</span>
+        <span class="cart-title">Current order</span>
+      </div>
+
+      <p class="state" *ngIf="cart.length === 0">Cart is empty.</p>
+
+      <ul class="cart-lines">
+        <li class="cart-line" *ngFor="let line of cart">
+          <span class="line-name">{{ line.product.product_name }}</span>
+          <span class="qty">
+            <button type="button" (click)="decrease(line)">-</button>
+            <span>{{ line.quantity }}</span>
+            <button type="button" (click)="increase(line)">+</button>
+          </span>
+          <span class="line-total">{{ priceOf(line.product) * line.quantity | currency:'EGP' }}</span>
+        </li>
+      </ul>
+
+      <div class="cart-foot" *ngIf="cart.length > 0">
+        <div class="row"><span>Items</span><span>{{ cartCount }}</span></div>
+        <div class="row total"><span>Total</span><span>{{ total | currency:'EGP' }}</span></div>
+      </div>
+
+      <button type="button" class="save" [disabled]="cart.length === 0 || saving" (click)="saveOrder()">
+        {{ saving ? 'Saving...' : 'Save Order' }}
+      </button>
+
+      <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    </aside>
+  </div>
+</div>

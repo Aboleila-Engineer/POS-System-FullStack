@@ -1,0 +1,69 @@
+
+
+<div class="page">
+  <header class="topbar">
+    <div>
+      <h1>Orders</h1>
+      <p class="subtitle">Pick an order to see its items.</p>
+    </div>
+    <span class="pill">{{ orders.length }} orders</span>
+  </header>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="state" *ngIf="loadingOrders">Loading orders...</p>
+  <p class="state" *ngIf="!loadingOrders && orders.length === 0">No orders yet.</p>
+
+  <div class="grid" *ngIf="orders.length > 0">
+    <section class="list-card">
+      <button
+        type="button"
+        class="order-row"
+        *ngFor="let order of orders; trackBy: trackByOrder"
+        [class.selected]="order.order_id === selectedId"
+        (click)="selectOrder(order.order_id)">
+        <span class="row-id">Order #{{ order.order_id }}</span>
+        <span class="row-total">{{ order.total }} EGP</span>
+      </button>
+    </section>
+
+    <section class="detail-card">
+      <p class="state" *ngIf="loadingDetails">Loading order...</p>
+      <p class="state" *ngIf="!loadingDetails && !selected">Select an order to see its items.</p>
+
+      <ng-container *ngIf="!loadingDetails && selected as sel">
+        <div class="detail-head">
+          <span class="detail-id">Order #{{ sel.orderId }}</span>
+          <span class="detail-total">{{ sel.total }} EGP</span>
+        </div>
+
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th class="n">Price</th>
+              <th class="n">Qty</th>
+              <th class="n">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let line of lines">
+              <td>{{ line.productName }}</td>
+              <td class="n">{{ line.price }} EGP</td>
+              <td class="n">{{ line.quantity }}</td>
+              <td class="n">{{ line.lineTotal }} EGP</td>
+            </tr>
+            <tr *ngIf="lines.length === 0">
+              <td colspan="4">No items in this order.</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Total</td>
+              <td class="n">{{ sel.total }} EGP</td>
+            </tr>
+          </tfoot>
+        </table>
+      </ng-container>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+
+<div class="hero">
+  <div class="herotop">
+    <div>
+      <h1>Products</h1>
+      <p>Manage your store products</p>
+    </div>
+    <div class="sbox">
+      <input [(ngModel)]="searchText" name="searchText" placeholder="Search by name or barcode...">
+      <span class="ico">🔍</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <form class="formcard" (ngSubmit)="addProduct()">
+    <div class="row">
+      <div class="f">
+        <label>Product name</label>
+        <input [(ngModel)]="newProduct.product_name" name="product_name" placeholder="Product name">
+      </div>
+      <div class="f">
+        <label>Price</label>
+        <input [(ngModel)]="newProduct.product_price" name="product_price" type="number" placeholder="0">
+      </div>
+      <div class="f">
+        <label>Barcode</label>
+        <input [(ngModel)]="newProduct.barcode" name="barcode" placeholder="Barcode">
+      </div>
+      <div class="f">
+        <label>Image link</label>
+        <input [(ngModel)]="newProduct.imgurl" name="imgurl" placeholder="https://...">
+      </div>
+      <button class="btn" type="submit">Add</button>
+    </div>
+  </form>
+
+  <div class="grid">
+    <div class="card" *ngFor="let p of filteredProducts">
+      <img *ngIf="p.imgurl" [src]="p.imgurl" class="card-img">
+      <div class="no-img" *ngIf="!p.imgurl">No image</div>
+      <div class="card-body">
+        <div class="card-name">{{ p.product_name }}</div>
+        <div class="card-price"><span>$</span>{{ p.product_price }}</div>
+        <div class="card-bc">{{ p.barcode }}</div>
+      </div>
+      <button class="del" type="button" (click)="deleteProduct(p.product_id)">Delete</button>
+    </div>
+  </div>
+
+</div>

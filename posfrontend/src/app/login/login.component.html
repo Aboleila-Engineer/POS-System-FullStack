@@ -1,0 +1,31 @@
+
+<div class="login-page">
+  <section class="form-side">
+    <div class="form-box">
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in with your cashier account to continue.</p>
+
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="Enter your username"
+             autocomplete="username" [(ngModel)]="username">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter your password"
+             autocomplete="current-password" [(ngModel)]="password">
+
+      <button type="button" (click)="login()" [disabled]="loading">
+        {{ loading ? 'Signing in...' : 'Log in' }}
+      </button>
+      <p *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+    </div>
+  </section>
+
+  <aside class="brand-side">
+    <div class="brand-mark">POS</div>
+    <div class="brand-text">
+      <h2>Point of Sale<br>Cashier System</h2>
+      <p>Pick products, save the order, and check past orders in one place.</p>
+    </div>
+    <div class="brand-pages">PRODUCTS &nbsp;·&nbsp; NEW ORDER &nbsp;·&nbsp; ORDERS</div>
+  </aside>
+</div>

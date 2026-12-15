@@ -1,0 +1,116 @@
+.page { padding: 22px; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.topbar h1 { margin: 0; font-size: 26px; font-weight: 800; }
+
+.subtitle { margin: 4px 0 0; font-size: 13px; color: #6b7280; }
+
+.pill {
+  background: #1b5e3f;
+  color: #fff;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.error { color: #b91c1c; }
+
+.state { color: #6b7280; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.list-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+}
+
+.order-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 4px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 14px;
+  font-family: inherit;
+  color: #111827;
+  cursor: pointer;
+  text-align: left;
+}
+
+.order-row:hover { background: #f3f6f4; }
+
+.order-row.selected { background: #1b5e3f; color: #fff; }
+
+.row-id { font-weight: 700; }
+
+.row-total { font-weight: 700; color: #1b5e3f; }
+
+.order-row.selected .row-total { color: #fff; }
+
+.detail-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+}
+
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #eef1f4;
+}
+
+.detail-id { font-size: 20px; font-weight: 800; }
+
+.detail-total { font-size: 20px; font-weight: 800; color: #1b5e3f; }
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.items-table th {
+  text-align: left;
+  padding: 12px 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  border-bottom: 1px solid #eef1f4;
+}
+
+.items-table td {
+  padding: 12px 6px;
+  border-bottom: 1px solid #f5f6f8;
+}
+
+.items-table th.n,
+.items-table td.n { text-align: right; }
+
+.items-table tfoot td {
+  font-weight: 700;
+  border-bottom: none;
+  padding-top: 14px;
+}
