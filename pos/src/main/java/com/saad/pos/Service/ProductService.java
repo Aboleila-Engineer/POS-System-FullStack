@@ -63,7 +63,7 @@ public class ProductService {
     public ProductEntity updateproduct(ProductEntity productEntity, Integer product_id) {
         Optional<ProductEntity> oldpro = this.productRepo.findById(product_id);
         if (oldpro.isPresent()) {
-            productEntity.setproduct_id(product_id); // أو اسم الـ setter بتاع الـ id عندك
+            productEntity.setproduct_id(product_id); // or whatever the id setter is called
             return this.productRepo.save(productEntity);
         } else {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "not found");
@@ -75,8 +75,8 @@ public class ProductService {
     public ProductEntity getproductByBarcode(String barcode) {
         Optional<ProductEntity> Barcode = Optional.ofNullable
                 (this.productRepo.findByBarcode(barcode));
-        return Barcode.isPresent() ? Barcode.get() : null; // معناها انك لو لقيت الباركود رجعهولى
-        // لو مش موجود رجعلى mull
+        return Barcode.isPresent() ? Barcode.get() : null; // meaning: if the barcode is found, return that product
+        // if it is not found, return null
     }
 
 
