@@ -1,7 +1,19 @@
-# POS System (Full Stack)
+# POS System — Full Stack
 
-A cashier / point-of-sale web app for a shop or restaurant: pick products for a customer, save the invoice, and browse past orders.
-The backend is a Spring Boot REST API with JWT login; the front end is an Angular single-page app.
+A full-stack point-of-sale web application for a shop or restaurant. A cashier can log in securely, manage products, build an order by searching or entering a barcode, save the invoice, and browse past orders.
+
+**Backend:** Java 17, Spring Boot, Spring Security, JWT, Spring Data JPA, MySQL  
+**Frontend:** Angular, TypeScript, RxJS
+
+## Features
+
+- JWT-based cashier login with BCrypt-hashed passwords
+- Product management: add, search, and delete products
+- Barcode lookup for quickly adding products to an order
+- Cart with quantity controls and live order totals
+- Save orders and browse order history with item details
+- Layered backend architecture: Controller, Service, Repository, Entity, and DTO layers
+
 
 ## Stack
 
